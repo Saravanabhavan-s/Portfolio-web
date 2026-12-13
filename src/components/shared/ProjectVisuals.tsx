@@ -32,8 +32,8 @@ function useTicker(steps: number, ms: number, active: boolean) {
 /* ─── Window chrome shared by terminal-style views ─── */
 function WindowChrome({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="h-full flex flex-col rounded-lg border border-border bg-[#0B0B0E] overflow-hidden">
-      <div className="flex items-center gap-2 px-3 py-1.5 border-b border-border/70 bg-white/[0.015]">
+    <div className="h-full flex flex-col rounded-lg border border-border bg-panel-deep overflow-hidden">
+      <div className="flex items-center gap-2 px-3 py-1.5 border-b border-border/70 bg-fg/[0.015]">
         <span className="flex gap-1.5">
           <span className="w-2 h-2 rounded-full bg-[#FF5F57]" />
           <span className="w-2 h-2 rounded-full bg-[#FEBC2E]" />
@@ -124,7 +124,7 @@ function Flow({ nodes, active, caption }: { nodes: FlowNode[]; active: boolean; 
                 className="relative rounded-lg border px-2 py-2 text-center min-w-[54px] transition-all duration-500"
                 style={{
                   borderColor: lit ? `${c}90` : 'var(--color-border)',
-                  background: lit ? `${c}14` : 'rgba(255,255,255,0.015)',
+                  background: lit ? `${c}14` : 'rgba(var(--fg-rgb), 0.015)',
                   boxShadow: lit ? `0 0 18px -4px ${c}80` : 'none',
                 }}
               >
@@ -143,7 +143,7 @@ function Flow({ nodes, active, caption }: { nodes: FlowNode[]; active: boolean; 
 
 function Connector({ color, active, delay = 0, vertical = false }: { color: string; active: boolean; delay?: number; vertical?: boolean }) {
   return (
-    <div className={`relative ${vertical ? 'h-5 w-px mx-auto' : 'w-3 sm:w-4 md:w-3 lg:w-5 h-px'} shrink-0 bg-white/10 overflow-visible`}>
+    <div className={`relative ${vertical ? 'h-5 w-px mx-auto' : 'w-3 sm:w-4 md:w-3 lg:w-5 h-px'} shrink-0 bg-fg/10 overflow-visible`}>
       {active && (
         <motion.span
           className="absolute w-1.5 h-1.5 rounded-full"
@@ -199,7 +199,7 @@ function Debate({ active }: { active: boolean }) {
           <span className="text-[7.5px] font-mono text-text-dim">{step >= 3 && step <= 4 ? `round ${step - 2}` : 'judge'}</span>
         </motion.div>
         <div className="w-[70px]">
-          <div className="h-1 rounded-full bg-white/5 overflow-hidden">
+          <div className="h-1 rounded-full bg-fg/5 overflow-hidden">
             <motion.div className="h-full bg-accent" animate={{ width: `${consensus}%` }} transition={{ duration: 0.7, ease: EASE }} />
           </div>
           <div className="text-[8px] font-mono text-text-dim text-center mt-1">consensus {consensus}%</div>
@@ -217,7 +217,7 @@ function Debate({ active }: { active: boolean }) {
           </motion.ul>
         ) : (
           <div className="space-y-1">
-            {[70, 55, 62].map((w, i) => <div key={i} className="h-1.5 rounded bg-white/5 animate-pulse" style={{ width: `${w}%` }} />)}
+            {[70, 55, 62].map((w, i) => <div key={i} className="h-1.5 rounded bg-fg/5 animate-pulse" style={{ width: `${w}%` }} />)}
           </div>
         )}
       </div>
@@ -243,7 +243,7 @@ function AgentLoop({ active }: { active: boolean }) {
   return (
     <div className="h-full relative">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
-        <ellipse cx="50" cy="50" rx="36" ry="38" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="0.4" strokeDasharray="1.5 1.5" vectorEffect="non-scaling-stroke" />
+        <ellipse cx="50" cy="50" rx="36" ry="38" fill="none" stroke="rgba(var(--fg-rgb), 0.08)" strokeWidth="0.4" strokeDasharray="1.5 1.5" vectorEffect="non-scaling-stroke" />
       </svg>
       {active && (
         <motion.div
@@ -256,7 +256,7 @@ function AgentLoop({ active }: { active: boolean }) {
       {LOOP.map((n, i) => {
         const lit = i === idx;
         return (
-          <div key={n.label} className="absolute -translate-x-1/2 -translate-y-1/2 rounded-lg border px-2.5 py-1.5 text-center transition-all duration-500 bg-[#0B0B0E]"
+          <div key={n.label} className="absolute -translate-x-1/2 -translate-y-1/2 rounded-lg border px-2.5 py-1.5 text-center transition-all duration-500 bg-panel-deep"
             style={{ left: `${pos[i].x}%`, top: `${pos[i].y}%`, borderColor: lit ? `${n.color}90` : 'var(--color-border)', boxShadow: lit ? `0 0 18px -4px ${n.color}` : 'none' }}>
             <div className="text-[10px] font-mono" style={{ color: lit ? n.color : 'var(--color-text)' }}>{n.label}</div>
             <div className="text-[8px] font-mono text-text-dim">{n.sub}</div>
@@ -283,7 +283,7 @@ function Providers({ active }: { active: boolean }) {
   const step = useTicker(4, 1300, active);
   return (
     <div className="h-full flex items-center justify-center gap-3 px-2">
-      <div className="rounded-lg border border-border px-2.5 py-2 text-center bg-white/[0.015]">
+      <div className="rounded-lg border border-border px-2.5 py-2 text-center bg-fg/[0.015]">
         <div className="text-[10px] font-mono text-text">Task</div>
         <div className="text-[8px] font-mono text-text-dim">fix bug</div>
       </div>
@@ -297,7 +297,7 @@ function Providers({ active }: { active: boolean }) {
           const lit = i === step;
           return (
             <div key={p.name} className="flex items-center gap-1.5">
-              <div className="relative w-5 h-px bg-white/10">
+              <div className="relative w-5 h-px bg-fg/10">
                 {lit && active && (
                   <motion.span className="absolute -top-[2.5px] w-1.5 h-1.5 rounded-full" style={{ background: p.color }}
                     animate={{ left: ['0%', '100%'] }} transition={{ duration: 0.6, repeat: Infinity }} />
@@ -331,7 +331,7 @@ function Scorecard({ active }: { active: boolean }) {
     <div className="h-full flex items-center gap-4 px-3">
       <div className="relative w-[78px] h-[78px] shrink-0">
         <svg viewBox="0 0 36 36" className="w-full h-full -rotate-90">
-          <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="2.5" />
+          <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(var(--fg-rgb), 0.06)" strokeWidth="2.5" />
           <motion.circle key={cycle} cx="18" cy="18" r="15.5" fill="none" stroke={PURPLE} strokeWidth="2.5" strokeLinecap="round"
             initial={{ pathLength: 0 }} animate={{ pathLength: active ? overall / 100 : 0 }} transition={{ duration: 1.4, ease: EASE }} />
         </svg>
@@ -347,7 +347,7 @@ function Scorecard({ active }: { active: boolean }) {
               <span className="text-text-muted">{m.label}</span>
               <span style={{ color: m.color }}>{m.value}</span>
             </div>
-            <div className="h-1 rounded-full bg-white/5 overflow-hidden">
+            <div className="h-1 rounded-full bg-fg/5 overflow-hidden">
               <motion.div key={cycle} className="h-full rounded-full" style={{ background: m.color }}
                 initial={{ width: 0 }} animate={{ width: active ? `${m.value}%` : 0 }} transition={{ duration: 1.1, delay: 0.15 + i * 0.12, ease: EASE }} />
             </div>
@@ -387,7 +387,7 @@ function Queue({ active }: { active: boolean }) {
               className="rounded-md border h-8 flex flex-col items-center justify-center transition-all duration-300"
               style={{
                 borderColor: done ? `${c}70` : current ? 'rgba(200,162,248,0.7)' : 'var(--color-border)',
-                background: done ? `${c}12` : current ? 'rgba(200,162,248,0.08)' : 'rgba(255,255,255,0.015)',
+                background: done ? `${c}12` : current ? 'rgba(200,162,248,0.08)' : 'rgba(var(--fg-rgb), 0.015)',
               }}
               animate={current ? { scale: [1, 1.06, 1] } : { scale: 1 }}
               transition={{ duration: 0.5 }}
@@ -430,7 +430,7 @@ function GatedPipeline({ active }: { active: boolean }) {
                   {passed ? 'grant ✓' : lit ? 'checking' : 'gate'}
                 </span>
                 <div className="rounded-lg border px-2 py-2 text-center min-w-[58px] transition-all duration-500"
-                  style={{ borderColor: lit ? `${PURPLE}90` : 'var(--color-border)', background: lit ? `${PURPLE}12` : 'rgba(255,255,255,0.015)', boxShadow: lit ? `0 0 16px -4px ${PURPLE}` : 'none' }}>
+                  style={{ borderColor: lit ? `${PURPLE}90` : 'var(--color-border)', background: lit ? `${PURPLE}12` : 'rgba(var(--fg-rgb), 0.015)', boxShadow: lit ? `0 0 16px -4px ${PURPLE}` : 'none' }}>
                   <div className="text-[9.5px] font-mono" style={{ color: lit ? PURPLE : 'var(--color-text)' }}>{s}</div>
                 </div>
               </div>
@@ -608,7 +608,7 @@ export function ProjectVisual({ projectId }: { projectId: string }) {
             onClick={(e) => { e.stopPropagation(); setTab(i); }}
             className={`text-[10.5px] font-medium px-2.5 py-1 rounded-md border transition-all duration-300 ${
               tab === i
-                ? 'border-border-hover bg-white/[0.06] text-text'
+                ? 'border-border-hover bg-fg/[0.06] text-text'
                 : 'border-border text-text-muted hover:text-text hover:border-border-hover'
             }`}
           >
@@ -616,8 +616,8 @@ export function ProjectVisual({ projectId }: { projectId: string }) {
           </button>
         ))}
       </div>
-      <div className="relative h-[200px] mx-4 mb-4 rounded-lg border border-border bg-[#08080A] overflow-hidden p-2.5">
-        <div className="pointer-events-none absolute inset-0 opacity-40 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:18px_18px]" />
+      <div className="force-dark relative h-[200px] mx-4 mb-4 rounded-lg border border-border bg-panel-deep overflow-hidden p-2.5">
+        <div className="pointer-events-none absolute inset-0 opacity-40 bg-[linear-gradient(rgba(var(--fg-rgb), 0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(var(--fg-rgb), 0.025)_1px,transparent_1px)] bg-[size:18px_18px]" />
         <AnimatePresence mode="wait">
           <motion.div
             key={tab}

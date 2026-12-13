@@ -110,7 +110,7 @@ export function Cursor() {
           width: isInteractive ? 56 : 32,
           height: isInteractive ? 56 : 32,
           borderRadius: '50%',
-          border: `1.5px solid ${isInteractive ? '#6366F1' : 'rgba(255,255,255,0.4)'}`,
+          border: `1.5px solid ${isInteractive ? '#6366F1' : 'rgba(var(--fg-rgb), 0.4)'}`,
           background: isInteractive ? 'rgba(99,102,241,0.08)' : 'transparent',
           transform: 'translate(-50%, -50%)',
           opacity: isProject ? 0 : 1,

@@ -72,7 +72,7 @@ export function Work() {
             <button
               onClick={() => setShowOthers((v) => !v)}
               aria-expanded={showOthers}
-              className="group inline-flex items-center gap-2 rounded-lg border border-border bg-[#0C0C0E] px-4 py-2.5 text-sm font-medium text-text transition-all duration-300 hover:border-border-hover hover:bg-surface"
+              className="group inline-flex items-center gap-2 rounded-lg border border-border bg-panel px-4 py-2.5 text-sm font-medium text-text transition-all duration-300 hover:border-border-hover hover:bg-surface"
             >
               {showOthers ? 'Hide Other Projects' : `Show Other Projects (${others.length})`}
               <FiChevronDown className={`w-4 h-4 text-text-muted transition-transform duration-300 ${showOthers ? 'rotate-180' : ''}`} />
@@ -138,12 +138,12 @@ function TechChips({ tech, max = 4 }: { tech: string[]; max?: number }) {
   return (
     <div className="flex flex-wrap gap-1.5">
       {tech.slice(0, max).map((t) => (
-        <span key={t} className="text-[10.5px] font-mono text-text-muted px-2 py-0.5 rounded border border-border bg-white/[0.02]">
+        <span key={t} className="text-[10.5px] font-mono text-text-muted px-2 py-0.5 rounded border border-border bg-fg/[0.02]">
           {t}
         </span>
       ))}
       {tech.length > max && (
-        <span className="text-[10.5px] font-mono text-text-dim px-2 py-0.5 rounded border border-border bg-white/[0.02]" title={tech.slice(max).join(', ')}>
+        <span className="text-[10.5px] font-mono text-text-dim px-2 py-0.5 rounded border border-border bg-fg/[0.02]" title={tech.slice(max).join(', ')}>
           +{tech.length - max}
         </span>
       )}
@@ -162,7 +162,7 @@ function FeaturedCard({ project, onInspect }: { project: Project; onInspect: () 
       onKeyDown={(e) => { if (e.key === 'Enter' && e.target === e.currentTarget) onInspect(); }}
       tabIndex={0}
       aria-label={`Inspect ${project.title}`}
-      className="group relative h-full flex flex-col overflow-hidden rounded-xl border border-border bg-[#0C0C0E] cursor-pointer transition-all duration-500 hover:-translate-y-1 hover:border-border-hover hover:shadow-[0_20px_60px_-25px_rgba(200,162,248,0.25)] focus-visible:outline-none focus-visible:border-accent/50"
+      className="group relative h-full flex flex-col overflow-hidden rounded-xl border border-border bg-panel cursor-pointer transition-all duration-500 hover:-translate-y-1 hover:border-border-hover hover:shadow-[0_20px_60px_-25px_rgba(200,162,248,0.25)] focus-visible:outline-none focus-visible:border-accent/50"
     >
       {/* spotlight */}
       <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[radial-gradient(420px_circle_at_var(--mx,50%)_var(--my,30%),rgba(200,162,248,0.08),transparent_45%)]" />
@@ -310,7 +310,7 @@ function TerminalOverlay({ project, onClose }: { project: Project; onClose: () =
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.95, opacity: 0, y: 10 }}
         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        className="relative w-full max-w-5xl rounded-xl border border-border bg-[#0A0A0C] overflow-hidden shadow-2xl max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-3rem)] h-[82dvh] sm:h-[75vh] md:h-[650px] flex flex-col"
+        className="force-dark relative w-full max-w-5xl rounded-xl border border-border bg-panel-deep overflow-hidden shadow-2xl max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-3rem)] h-[82dvh] sm:h-[75vh] md:h-[650px] flex flex-col"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-center justify-between px-4 sm:px-5 py-3 sm:py-3 border-b border-border shrink-0">
@@ -378,7 +378,7 @@ function OtherCard({ project }: { project: Project }) {
       href={project.github}
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative block overflow-hidden rounded-xl border border-border bg-[#0C0C0E] p-5 transition-all duration-300 hover:border-border-hover hover:bg-[#0E0E11]"
+      className="group relative block overflow-hidden rounded-xl border border-border bg-panel p-5 transition-all duration-300 hover:border-border-hover hover:bg-panel-hover"
     >
       <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[radial-gradient(360px_circle_at_var(--mx,50%)_var(--my,50%),rgba(200,162,248,0.07),transparent_45%)]" />
       <div className="relative">

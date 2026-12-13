@@ -4,6 +4,9 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { NAV_LINKS, SECTIONS } from '@/lib/constants';
 import { useSectionInView } from '@/hooks/useSectionInView';
+import { ThemeToggle } from '@/components/shared/ThemeToggle';
+import { RESUME_URL } from '@/lib/constants';
+import { FiArrowUpRight } from 'react-icons/fi';
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -46,7 +49,7 @@ export function Nav() {
           </button>
 
           {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-6 ml-auto mr-5">
             {NAV_LINKS.map((link) => {
               const isActive = active === link.href.replace('#', '');
               return (
@@ -63,6 +66,18 @@ export function Nav() {
             })}
           </div>
 
+          <div className="flex items-center gap-2.5">
+            {RESUME_URL && (
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden md:inline-flex items-center gap-1 h-8 px-3 rounded-lg border border-accent/35 bg-accent/10 text-[12.5px] font-medium text-accent hover:bg-accent/15 transition-colors"
+              >
+                Resume <FiArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            )}
+            <ThemeToggle />
           {/* Hamburger */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -73,6 +88,7 @@ export function Nav() {
             <span className={`block w-5 h-px bg-text transition-all ${mobileOpen ? 'opacity-0' : ''}`} />
             <span className={`block w-5 h-px bg-text transition-all ${mobileOpen ? '-rotate-45 -translate-y-[5px]' : ''}`} />
           </button>
+          </div>
         </div>
       </motion.nav>
 
@@ -84,7 +100,7 @@ export function Nav() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[99] md:hidden flex flex-col items-center justify-center gap-6"
-            style={{ background: 'rgba(10, 10, 11, 0.96)', backdropFilter: 'blur(40px)' }}
+            style={{ background: 'rgba(var(--bg-rgb), 0.96)', backdropFilter: 'blur(40px)' }}
           >
             {NAV_LINKS.map((link, i) => (
               <motion.button
@@ -98,6 +114,11 @@ export function Nav() {
                 {link.label}
               </motion.button>
             ))}
+            {RESUME_URL && (
+              <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-xl text-accent">
+                Resume <FiArrowUpRight className="w-5 h-5" />
+              </a>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

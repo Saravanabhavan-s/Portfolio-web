@@ -22,9 +22,71 @@
   --color-chart-2: #7DD3FC;
   --color-chart-3: #FCA5A5;
   --color-chart-4: #86EFAC;
+  --color-panel: #0C0C0E;
+  --color-panel-deep: #09090B;
+  --color-panel-hover: #0F0F12;
+  --color-fg: #FFFFFF;
 
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+
+/* ══════════════════════════════════════════════
+   THEMES — dark is default; [data-theme=light] overrides.
+   .force-dark keeps code/terminal windows dark in both themes.
+   ══════════════════════════════════════════════ */
+:root, .force-dark {
+  --fg-rgb: 255, 255, 255;
+  --bg-rgb: 10, 10, 11;
+}
+html[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #FAFAF9;
+  --color-bg-card: #FFFFFF;
+  --color-bg-card-hover: #F4F4F5;
+  --color-surface: #F4F4F5;
+  --color-border: #E4E4E7;
+  --color-border-hover: #CFCFD6;
+  --color-text: #18181B;
+  --color-text-muted: #52525B;
+  --color-text-dim: #8A8A96;
+  --color-accent: #7C3AED;
+  --color-accent-bright: #6D28D9;
+  --color-accent-dim: rgba(124, 58, 237, 0.10);
+  --color-accent-glow: rgba(124, 58, 237, 0.05);
+  --color-green: #16A34A;
+  --color-chart-2: #0284C7;
+  --color-panel: #FFFFFF;
+  --color-panel-deep: #F7F7F8;
+  --color-panel-hover: #FAFAFB;
+  --color-fg: #000000;
+  --fg-rgb: 0, 0, 0;
+  --bg-rgb: 250, 250, 249;
+}
+html[data-theme='light'] .force-dark {
+  color-scheme: dark;
+  --color-bg: #0A0A0B;
+  --color-bg-card: #111113;
+  --color-surface: #141416;
+  --color-border: #1F1F23;
+  --color-border-hover: #2A2A30;
+  --color-text: #E8E8ED;
+  --color-text-muted: #8B8B96;
+  --color-text-dim: #4B4B55;
+  --color-accent: #C8A2F8;
+  --color-accent-bright: #DDB8FF;
+  --color-green: #4ADE80;
+  --color-panel: #0C0C0E;
+  --color-panel-deep: #09090B;
+  --color-panel-hover: #0F0F12;
+  --color-fg: #FFFFFF;
+  --fg-rgb: 255, 255, 255;
+  --bg-rgb: 10, 10, 11;
+}
+html[data-theme='light'] .grain-overlay { opacity: 0.025; }
+html.theme-transition, html.theme-transition *, html.theme-transition *::before, html.theme-transition *::after {
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, fill 0.35s ease !important;
 }
 
 /* ── BASE ────────────────────────────────────── */
@@ -59,7 +121,7 @@ body {
 /* ── SCROLLBAR ───────────────────────────────── */
 ::-webkit-scrollbar { width: 3px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.06); border-radius: 999px; }
+::-webkit-scrollbar-thumb { background: rgba(var(--fg-rgb), 0.08); border-radius: 999px; }
 
 /* ── GRAIN OVERLAY ───────────────────────────── */
 .grain-overlay {
@@ -70,7 +132,7 @@ body {
 
 /* ── GLASS ───────────────────────────────────── */
 .glass {
-  background: rgba(17, 17, 19, 0.6);
+  background: rgba(var(--bg-rgb), 0.6);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--color-border);
@@ -78,7 +140,7 @@ body {
 }
 
 .glass-nav {
-  background: rgba(10, 10, 11, 0.82);
+  background: rgba(var(--bg-rgb), 0.82);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
 }
@@ -145,3 +207,7 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── UTIL ────────────────────────────────────── */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

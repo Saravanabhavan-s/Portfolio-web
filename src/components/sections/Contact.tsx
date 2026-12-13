@@ -53,7 +53,7 @@ export function Contact() {
 
         {/* Email in terminal-style card */}
         <ScrollReveal variant="fade-up" delay={0.25} className="mb-10 md:mb-11">
-          <div className="inline-block rounded-xl border border-border bg-[#0C0C0E] overflow-hidden">
+          <div className="inline-block rounded-xl border border-border bg-panel overflow-hidden">
             <div className="px-5 py-2 border-b border-border">
               <span className="text-[10px] font-mono text-text-dim">~/mail</span>
             </div>
@@ -90,7 +90,7 @@ export function Contact() {
               target={s.label === 'Email' ? undefined : '_blank'}
               rel={s.label === 'Email' ? undefined : 'noopener noreferrer'}
               aria-label={s.label}
-              className="w-10 h-10 rounded-lg border border-border bg-[#0C0C0E] flex items-center justify-center text-text-dim hover:text-accent hover:border-border-hover transition-all duration-300"
+              className="w-10 h-10 rounded-lg border border-border bg-panel flex items-center justify-center text-text-dim hover:text-accent hover:border-border-hover transition-all duration-300"
             >
               <s.icon className="w-4 h-4" />
             </motion.a>

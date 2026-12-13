@@ -60,7 +60,7 @@ export function About() {
           </div>
 
           <ScrollReveal variant="fade-up" delay={0.12}>
-            <aside className="lg:sticky lg:top-24 rounded-xl border border-border bg-[#0C0C0E] overflow-hidden">
+            <aside className="force-dark lg:sticky lg:top-24 rounded-xl border border-border bg-panel overflow-hidden">
               <div className="px-4 py-3 border-b border-border flex items-center justify-between">
                 <span className="text-[11px] font-mono text-text-dim">{ABOUT.terminal.fileName}</span>
                 <span className="text-[10px] font-mono text-text-dim">read only</span>

@@ -2,10 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
-import { FiGithub, FiExternalLink } from 'react-icons/fi';
+import { FiGithub, FiMail, FiArrowRight, FiArrowUpRight } from 'react-icons/fi';
 import { FaXTwitter, FaLinkedinIn } from 'react-icons/fa6';
-import { SITE, LINKS } from '@/lib/constants';
+import { SiLeetcode } from 'react-icons/si';
+import { SITE, LINKS, HERO, RESUME_URL, MAIL_TO } from '@/lib/constants';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { ActivityHeatmap } from '@/components/shared/ActivityHeatmap';
 
 const TITLES = ['Backend Developer', 'AI Developer', 'System Architect'];
 
@@ -23,7 +25,7 @@ export function Hero() {
     return 'Good evening';
   });
 
-  // Typing effect
+  // Typing effect for the role line
   useEffect(() => {
     const current = TITLES[titleIdx];
     let timeout: ReturnType<typeof setTimeout>;
@@ -48,14 +50,16 @@ export function Hero() {
     if (reduced || !heroRef.current) return;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.fromTo('.hero-tag', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, delay: 0.3 })
-        .fromTo('.hero-greeting', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, '-=0.3')
-        .fromTo('.hero-name', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7 }, '-=0.3')
-        .fromTo('.hero-typed', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7 }, '-=0.3')
-        .fromTo('.hero-desc', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7 }, '-=0.3')
-        .fromTo('.hero-terminal', { opacity: 0, y: 30, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.8 }, '-=0.2')
-        .fromTo('.hero-btns', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7 }, '-=0.3')
-        .fromTo('.hero-socials', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7 }, '-=0.3');
+      tl.fromTo('.hero-tag', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, delay: 0.25 })
+        .fromTo('.hero-greeting', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, '-=0.35')
+        .fromTo('.hero-name', { opacity: 0, y: 28, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8 }, '-=0.3')
+        .fromTo('.hero-typed', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, '-=0.45')
+        .fromTo('.hero-desc', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, '-=0.4')
+        .fromTo('.hero-btns', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, '-=0.35')
+        .fromTo('.hero-edu', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, '-=0.35')
+        .fromTo('.hero-socials', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, '-=0.35')
+        .fromTo('.hero-terminal', { opacity: 0, x: 30, scale: 0.97 }, { opacity: 1, x: 0, scale: 1, duration: 0.9 }, 0.55)
+        .fromTo('.hero-activity', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7 }, 1.1);
     }, heroRef);
     return () => ctx.revert();
   }, [reduced]);
@@ -77,134 +81,201 @@ export function Hero() {
     return () => window.removeEventListener('mousemove', handleMouse);
   }, [reduced]);
 
+  const scrollTo = (id: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const socials = [
+    { icon: FiGithub, href: LINKS.githubProfile, label: 'GitHub' },
+    { icon: FaLinkedinIn, href: LINKS.linkedin, label: 'LinkedIn' },
+    { icon: SiLeetcode, href: LINKS.leetcode, label: 'LeetCode' },
+    { icon: FaXTwitter, href: LINKS.x, label: 'X' },
+    { icon: FiMail, href: MAIL_TO, label: 'Email' },
+  ];
+
+  const hidden = reduced ? '' : 'opacity-0';
+
   return (
     <section
       ref={heroRef}
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-24 md:pt-32 md:pb-28 lg:pt-36 lg:pb-32"
+      className="relative min-h-[100svh] flex flex-col justify-center overflow-hidden pt-24 pb-12 lg:pt-20 lg:pb-10"
     >
       {/* Grid background */}
       <div className="absolute inset-0 pointer-events-none opacity-[0.03]"
         style={{
-          backgroundImage: 'linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)',
+          backgroundImage: 'linear-gradient(rgba(var(--fg-rgb), 1) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--fg-rgb), 1) 1px, transparent 1px)',
           backgroundSize: '60px 60px',
+          maskImage: 'radial-gradient(ellipse at center, black 40%, transparent 80%)',
+          WebkitMaskImage: 'radial-gradient(ellipse at center, black 40%, transparent 80%)',
         }}
       />
 
       {/* Background orbs */}
       <div ref={orbsRef} className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 md:w-80 md:h-80 rounded-full bg-accent/8 blur-[100px]" style={{ animation: 'float 6s ease-in-out infinite' }} />
-        <div className="absolute bottom-1/3 right-1/4 w-48 h-48 md:w-72 md:h-72 rounded-full bg-chart-2/8 blur-[80px]" style={{ animation: 'float 8s ease-in-out infinite', animationDelay: '1s' }} />
+        <div className="absolute top-1/4 left-[15%] w-64 h-64 md:w-80 md:h-80 rounded-full bg-accent/8 blur-[100px]" style={{ animation: 'float 6s ease-in-out infinite' }} />
+        <div className="absolute bottom-1/3 right-[15%] w-48 h-48 md:w-72 md:h-72 rounded-full bg-chart-2/8 blur-[80px]" style={{ animation: 'float 8s ease-in-out infinite', animationDelay: '1s' }} />
       </div>
 
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-56 md:h-72"
-        aria-hidden="true"
-        style={{
-          background: 'linear-gradient(to bottom, rgba(10,10,11,0) 0%, rgba(10,10,11,0.72) 60%, rgba(10,10,11,1) 100%)',
-          backdropFilter: 'blur(10px)',
-          WebkitBackdropFilter: 'blur(10px)',
-        }}
-      />
-
-      <div className="section-container relative z-10 text-center max-w-3xl mx-auto flex flex-col items-center pb-12 md:pb-16">
-        {/* Availability tag */}
-        <div className="hero-tag opacity-0 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border mb-8 md:mb-9 text-[13px] text-text-muted">
-          <span className="w-1.5 h-1.5 rounded-full bg-green animate-pulse" />
-          {SITE.tagline}
-        </div>
-
-        {/* Greeting */}
-        <p className="hero-greeting opacity-0 text-text-muted text-base mb-4">
-          {greeting} 👋
-        </p>
-
-        {/* Name */}
-        <h1 className="hero-name opacity-0 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-5 md:mb-6">
-          I&apos;m{' '}
-          <span className="gradient-text-accent">{SITE.name}</span>
-        </h1>
-
-        {/* Typed title */}
-        <div className="hero-typed opacity-0 text-xl sm:text-2xl md:text-3xl font-semibold text-accent-bright mb-7 md:mb-8 min-h-[2.5rem]">
-          <span>{displayText}</span>
-          <span className="inline-block w-0.5 h-[1.2em] bg-accent ml-1 animate-pulse align-middle" />
-        </div>
-
-        {/* Description */}
-        <p className="hero-desc opacity-0 text-[15px] md:text-base text-text-muted max-w-xl mx-auto leading-8">
-          I architect scalable backend systems, build GenAI applications, and ship products that matter.
-        </p>
-
-        {/* Lower hero block */}
-        <div className="w-full max-w-2xl mt-10 sm:mt-12 md:mt-14 flex flex-col pb-10 md:pb-12">
-          {/* Status terminal card */}
-          <div className="hero-terminal relative opacity-0 w-full">
-            <div className="rounded-2xl border border-border bg-[#0C0C0E]/95 shadow-[0_14px_36px_rgba(0,0,0,0.3)] overflow-hidden text-left backdrop-blur-md">
-              <div className="px-5 py-3 border-b border-border flex items-center">
-                <span className="text-[11px] font-mono text-text-dim">~/status</span>
-              </div>
-              <div className="p-6 md:p-7 font-mono text-[13px] md:text-sm leading-relaxed">
-                <div className="flex gap-2 text-text-muted">
-                  <span className="text-accent">❯</span>
-                  <span className="text-text font-medium">cat current.md</span>
-                </div>
-                <div className="mt-3 space-y-1.5 pl-4 text-text-muted">
-                  <div><span className="text-text-dim">→</span> building GenAI auditing platforms</div>
-                  <div><span className="text-text-dim">→</span> exploring distributed systems & backend architecture</div>
-                  <div><span className="text-text-dim">→</span> working with FastAPI, LangChain, RAG pipelines</div>
-                  <div><span className="text-text-dim">→</span> stack: Python, Node.js, React, Docker</div>
-                </div>
-                <div className="mt-4 flex gap-2">
-                  <span className="text-accent">❯</span>
-                  <span className="inline-block w-2.5 h-4 bg-accent/60 animate-pulse" />
-                </div>
-              </div>
+      <div className="section-container relative z-10 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] gap-10 lg:gap-12 xl:gap-16 items-center">
+          {/* ── Left: identity ── */}
+          <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+            <div className={`hero-tag ${hidden} inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-border text-[12.5px] text-text-muted mb-5`}>
+              <span className="w-1.5 h-1.5 rounded-full bg-green animate-pulse" />
+              {SITE.tagline}
             </div>
-          </div>
 
-          {/* CTA row */}
-          <div className="hero-btns opacity-0 mt-10 sm:mt-12 w-full flex flex-wrap items-center justify-center gap-4">
-            <a
-              href="#work"
-              onClick={(e) => { e.preventDefault(); document.querySelector('#work')?.scrollIntoView({ behavior: 'smooth' }); }}
-              className="h-11 w-full max-w-[340px] sm:w-auto sm:max-w-none px-9 sm:px-10 rounded-xl text-accent font-semibold text-sm sm:text-[15px] hover:text-accent-bright transition-colors inline-flex items-center justify-center gap-2.5 sm:gap-3"
-            >
-              <FiExternalLink className="w-4 h-4" />
-              View Work
-            </a>
-            <a
-              href="#contact"
-              onClick={(e) => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }); }}
-              className="h-11 w-full max-w-[320px] sm:w-auto sm:max-w-none px-8 sm:px-9 rounded-xl text-text-muted hover:text-text font-semibold text-sm transition-colors inline-flex items-center justify-center"
-            >
-              Get in Touch
-            </a>
-          </div>
+            <p className={`hero-greeting ${hidden} text-text-muted text-sm mb-2`}>{greeting} 👋</p>
 
-          {/* Social + footer row */}
-          <div className="hero-socials opacity-0 mt-8 w-full flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-            <div className="flex items-center gap-3 shrink-0">
-              {[
-                { icon: FiGithub, href: LINKS.githubProfile, label: 'GitHub' },
-                { icon: FaXTwitter, href: LINKS.x, label: 'X' },
-                { icon: FaLinkedinIn, href: LINKS.linkedin, label: 'LinkedIn' },
-              ].map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
-                  className="w-10 h-10 rounded-lg border border-border flex items-center justify-center text-text-dim hover:text-accent hover:border-border-hover transition-all duration-300"
+            <h1 className={`hero-name ${hidden} text-[2.15rem] leading-[1.05] sm:text-6xl lg:text-[3.2rem] xl:text-[3.6rem] font-extrabold tracking-tight mb-4 lg:whitespace-nowrap`}>
+              <span className="gradient-text-accent">Saravanabhavan</span>{' '}
+              <span className="text-text">S</span>
+            </h1>
+
+            <div className={`hero-typed ${hidden} font-mono text-base sm:text-lg text-text mb-4 min-h-[1.75rem]`}>
+              <span className="text-accent mr-2">❯</span>
+              <span>{displayText}</span>
+              <span className="inline-block w-[2px] h-[1.1em] bg-accent ml-0.5 animate-pulse align-middle" />
+            </div>
+
+            <p className={`hero-desc ${hidden} text-[15px] text-text-muted max-w-md leading-7`}>
+              I architect scalable backend systems and build agentic AI that ships to production.
+            </p>
+
+            {/* CTAs */}
+            <div className={`hero-btns ${hidden} mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3`}>
+              <a
+                href="#work"
+                onClick={scrollTo('#work')}
+                className="group h-11 px-6 rounded-xl bg-accent text-bg font-semibold text-sm inline-flex items-center gap-2 shadow-[0_8px_30px_-10px_var(--color-accent)] hover:brightness-110 transition-all"
+              >
+                View my work
+                <FiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+              </a>
+              {RESUME_URL && (
+                <a
+                  href={RESUME_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-11 px-5 rounded-xl border border-accent/40 text-accent font-semibold text-sm inline-flex items-center gap-1.5 hover:bg-accent/10 transition-colors"
                 >
-                  <s.icon className="w-4 h-4" />
+                  Resume <FiArrowUpRight className="w-4 h-4" />
+                </a>
+              )}
+              <a
+                href="#contact"
+                onClick={scrollTo('#contact')}
+                className="h-11 px-5 rounded-xl border border-border text-text-muted hover:text-text hover:border-border-hover font-semibold text-sm inline-flex items-center transition-colors"
+              >
+                Get in touch
+              </a>
+            </div>
+
+            {/* Education */}
+            <p className={`hero-edu ${hidden} mt-7 text-[12px] font-mono text-text-muted leading-6`}>
+              <span className="text-text">{HERO.education.college}</span>
+              <span className="text-text-dim"> · </span>{HERO.education.degree}
+              <span className="text-text-dim"> · </span>{HERO.education.grad}
+              <span className="text-text-dim"> · </span><span className="text-accent">{HERO.education.cgpa}</span>
+            </p>
+
+            {/* Socials */}
+            <div className={`hero-socials ${hidden} mt-4 flex items-center gap-2`}>
+              {socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target={s.href.startsWith('mailto:') ? undefined : '_blank'}
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  title={s.label}
+                  className="w-9 h-9 rounded-lg border border-border flex items-center justify-center text-text-dim hover:text-accent hover:border-accent/40 hover:-translate-y-0.5 transition-all duration-300"
+                >
+                  <s.icon className="w-[15px] h-[15px]" />
                 </a>
               ))}
             </div>
+          </div>
 
-            <p className="hero-education basis-full sm:basis-auto min-w-0 text-xs sm:text-sm text-text-muted font-mono tracking-wide leading-relaxed sm:leading-6 text-center sm:text-left">
-              Sathyabama Institute of Science and Technology · B.E CSE
-            </p>
+          {/* ── Right: live terminal ── */}
+          <div className={`hero-terminal ${hidden} w-full max-w-xl mx-auto lg:max-w-none`}>
+            <StatusTerminal startDelay={reduced ? 0 : 1300} instant={reduced} />
           </div>
         </div>
-      </div>
 
+        {/* Activity strip */}
+        <ActivityHeatmap githubUser={LINKS.githubUser} leetcodeUser="saravana_bhavan" className={`hero-activity ${hidden} mt-10 lg:mt-8`} />
+      </div>
     </section>
   );
+}
+
+/* ══════════════ Live status terminal ══════════════ */
+type Line = { kind: 'cmd' | 'out' | 'accent'; text: string };
+
+const SCRIPT: Line[] = [
+  { kind: 'cmd', text: 'whoami' },
+  { kind: 'accent', text: 'saravanabhavan — backend & AI developer' },
+  { kind: 'cmd', text: 'cat current.md' },
+  ...HERO.status.map((t) => ({ kind: 'out' as const, text: `→ ${t}` })),
+  { kind: 'cmd', text: 'leetcode --stats' },
+  { kind: 'accent', text: HERO.leetcode },
+];
+
+function StatusTerminal({ startDelay, instant }: { startDelay: number; instant: boolean }) {
+  const [line, setLine] = useState(instant ? SCRIPT.length : 0);
+  const [chars, setChars] = useState(0);
+  const [started, setStarted] = useState(instant);
+
+  useEffect(() => {
+    if (instant) return;
+    const t = setTimeout(() => setStarted(true), startDelay);
+    return () => clearTimeout(t);
+  }, [startDelay, instant]);
+
+  useEffect(() => {
+    if (!started || line >= SCRIPT.length) return;
+    const cur = SCRIPT[line];
+    if (cur.kind === 'cmd' && chars < cur.text.length) {
+      const t = setTimeout(() => setChars((c) => c + 1), chars === 0 ? 350 : 45);
+      return () => clearTimeout(t);
+    }
+    const t = setTimeout(() => { setLine((l) => l + 1); setChars(0); }, cur.kind === 'cmd' ? 250 : 140);
+    return () => clearTimeout(t);
+  }, [started, line, chars]);
+
+  return (
+    <div className="force-dark relative rounded-2xl border border-border bg-panel shadow-[0_24px_60px_-24px_rgba(0,0,0,0.55)] overflow-hidden text-left">
+      <div className="pointer-events-none absolute -top-24 -right-24 w-56 h-56 rounded-full bg-accent/10 blur-3xl" />
+      <div className="relative flex items-center gap-2 px-4 py-2.5 border-b border-border">
+        <span className="flex gap-1.5">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
+        </span>
+        <span className="flex-1 text-center text-[11px] font-mono text-text-dim -ml-12">~/status — zsh</span>
+      </div>
+      <div className="relative px-5 py-4 md:px-6 md:py-5 font-mono text-[12px] sm:text-[13px] leading-[1.85] h-[278px] sm:h-[286px]">
+        {SCRIPT.slice(0, line).map((l, i) => <TermLine key={i} line={l} />)}
+        {line < SCRIPT.length && started && SCRIPT[line].kind === 'cmd' && (
+          <div className="text-text"><span className="text-accent mr-2">❯</span>{SCRIPT[line].text.slice(0, chars)}<Caret /></div>
+        )}
+        {(line >= SCRIPT.length || !started) && (
+          <div className="text-text"><span className="text-accent mr-2">❯</span><Caret /></div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function TermLine({ line }: { line: Line }) {
+  if (line.kind === 'cmd') return <div className="text-text"><span className="text-accent mr-2">❯</span>{line.text}</div>;
+  if (line.kind === 'accent') return <div className="pl-4 text-accent-bright">{line.text}</div>;
+  return <div className="pl-4 text-text-muted truncate">{line.text}</div>;
+}
+
+function Caret() {
+  return <span className="inline-block w-[7px] h-[14px] bg-accent/70 ml-0.5 align-middle animate-pulse" />;
 }

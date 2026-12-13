@@ -48,7 +48,7 @@ export function Experience() {
                         style={exp.current ? { animation: 'pulse-glow 3s infinite' } : {}}
                       />
 
-                      <div className="rounded-xl border border-border bg-[#0C0C0E] overflow-hidden hover:border-border-hover transition-all duration-300">
+                      <div className="rounded-xl border border-border bg-panel overflow-hidden hover:border-border-hover transition-all duration-300">
                         <div className="px-5 py-2.5 border-b border-border flex items-center justify-between">
                           <span className="text-[10px] font-mono text-text-dim">{exp.company.toLowerCase().replace(/\s+/g, '-')}</span>
                           <span className="text-[10px] font-mono text-accent bg-accent-dim px-2.5 py-0.5 rounded">{exp.period}</span>
@@ -84,7 +84,7 @@ export function Experience() {
               <h3 className="text-lg font-semibold text-text">Achievements</h3>
             </div>
 
-            <div className="rounded-xl border border-border bg-[#0C0C0E] overflow-hidden">
+            <div className="rounded-xl border border-border bg-panel overflow-hidden">
               <div className="px-5 py-2.5 border-b border-border flex items-center justify-end">
                 <span className="text-[10px] font-mono text-accent bg-accent-dim px-2.5 py-0.5 rounded">
                   {ACHIEVEMENTS.length} items
@@ -96,13 +96,22 @@ export function Experience() {
                   <article key={item.title} className="rounded-lg border border-border/70 bg-surface/40 p-4">
                     <p className="text-sm text-text leading-snug font-semibold">🏆 {item.title}</p>
                     <p className="text-sm text-text-muted mt-2 leading-relaxed">{item.details}</p>
-                    {item.period ? <p className="mt-3 text-[11px] font-mono text-accent/80">{item.period}</p> : null}
+                    {item.period || item.link ? (
+                      <div className="mt-3 flex items-center gap-4 text-[11px] font-mono">
+                        {item.period ? <span className="text-accent/80">{item.period}</span> : null}
+                        {item.link ? (
+                          <a href={item.link} target="_blank" rel="noopener noreferrer" className="text-accent hover:text-accent-bright transition-colors">
+                            view profile ↗
+                          </a>
+                        ) : null}
+                      </div>
+                    ) : null}
                   </article>
                 ))}
               </div>
             </div>
 
-            <div className="rounded-xl border border-border bg-[#0C0C0E] overflow-hidden">
+            <div className="rounded-xl border border-border bg-panel overflow-hidden">
               <div className="px-5 py-2.5 border-b border-border flex items-center justify-between">
                 <span className="text-[10px] font-mono text-text-dim">certifications</span>
                 <span className="text-[10px] font-mono text-accent bg-accent-dim px-2.5 py-0.5 rounded">

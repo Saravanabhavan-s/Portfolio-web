@@ -61,11 +61,11 @@ export function Technologies() {
   return (
     <section id="tech" className="relative z-10 section-shell">
       <div className="section-container">
-        <div className="relative overflow-hidden rounded-2xl border border-border bg-[#09090B] px-6 py-7 md:px-9 md:py-10 lg:px-10 lg:py-12">
+        <div className="relative overflow-hidden rounded-2xl border border-border bg-panel-deep px-6 py-7 md:px-9 md:py-10 lg:px-10 lg:py-12">
           <div
             className="pointer-events-none absolute inset-0 opacity-35"
             style={{
-              backgroundImage: 'linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px)',
+              backgroundImage: 'linear-gradient(to right, rgba(var(--fg-rgb), 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(var(--fg-rgb), 0.04) 1px, transparent 1px)',
               backgroundSize: '36px 36px',
             }}
           />
@@ -105,7 +105,7 @@ export function Technologies() {
                     {cat.items.map((item) => (
                       <div
                         key={item.name}
-                        className="inline-flex items-center gap-2 rounded-md border border-border/70 bg-[#101014]/90 px-3 py-2 transition-colors duration-300 hover:border-border-hover"
+                        className="inline-flex items-center gap-2 rounded-md border border-border/70 bg-panel-hover/90 px-3 py-2 transition-colors duration-300 hover:border-border-hover"
                       >
                         <item.icon className="h-3.5 w-3.5 shrink-0 text-text-dim" />
                         <span className="text-sm font-medium text-text-muted">{item.name}</span>

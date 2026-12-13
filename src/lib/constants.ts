@@ -9,11 +9,32 @@ export const LINKS = {
   summarizerRepo: env.NEXT_PUBLIC_GITHUB_SUMMARIZER_URL || env.NEXT_PUBLIC_GITHUB_PROFILE_URL || 'https://github.com',
   weatherSongRepo: env.NEXT_PUBLIC_GITHUB_WEATHER_RECOMMENDER_URL || env.NEXT_PUBLIC_GITHUB_PROFILE_URL || 'https://github.com',
   linkedin: env.NEXT_PUBLIC_LINKEDIN_URL || 'https://linkedin.com',
+  leetcode: 'https://leetcode.com/u/saravana_bhavan/',
+  githubUser: 'Saravanabhavan-s',
   x: env.NEXT_PUBLIC_X_URL || 'https://x.com',
   email: env.NEXT_PUBLIC_CONTACT_EMAIL || 'hello@example.com',
 } as const;
 
 export const MAIL_TO = `mailto:${LINKS.email}`;
+
+/** Set to a PDF path in /public (e.g. '/resume.pdf') or a Drive link to show the Resume buttons. */
+export const RESUME_URL: string | null = null;
+
+export const HERO = {
+  education: {
+    college: 'Sathyabama Institute of Science and Technology',
+    degree: 'B.E. Computer Science',
+    grad: 'May 2027',
+    cgpa: '9.24 CGPA',
+  },
+  status: [
+    'building agentic AI systems — Agent X, CashCompass',
+    'policy-governed agents with human-in-the-loop',
+    'exploring distributed systems & system design',
+    'stack: Python, FastAPI, Node.js, PostgreSQL, Docker',
+  ],
+  leetcode: '911 solved · contest 1599 · top 25%',
+} as const;
 
 export const SITE = {
   name: 'Saravanabhavan S',
@@ -273,6 +294,12 @@ export const CERTIFICATIONS: Certification[] = [
 ];
 
 export const ACHIEVEMENTS: Achievement[] = [
+  {
+    title: 'LeetCode — 900+ Problems Solved',
+    details: '911 problems solved (274 Easy · 542 Medium · 95 Hard). Contest rating 1599, top 25% globally.',
+    period: '2025 - Present',
+    link: 'https://leetcode.com/u/saravana_bhavan/',
+  },
   {
     title: 'Sathyabama Luminary Award 2026',
     details: 'Recognized for all-round excellence in academics, technical skills, leadership, and contributions to the student community.',
