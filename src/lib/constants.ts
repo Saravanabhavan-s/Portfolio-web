@@ -18,7 +18,7 @@ export const LINKS = {
 export const MAIL_TO = `mailto:${LINKS.email}`;
 
 /** Set to a PDF path in /public (e.g. '/resume.pdf') or a Drive link to show the Resume buttons. */
-export const RESUME_URL: string | null = null;
+export const RESUME_URL: string | null = '/resume.pdf';
 
 export const HERO = {
   education: {
