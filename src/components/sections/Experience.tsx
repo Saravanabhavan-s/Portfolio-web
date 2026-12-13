@@ -49,7 +49,7 @@ export function Experience() {
 
                       <div className="rounded-xl border border-border bg-panel overflow-hidden hover:border-border-hover transition-all duration-300">
                         <div className="px-5 py-2.5 border-b border-border flex items-center justify-between">
-                          <span className="text-[10px] font-mono text-text-dim">{exp.company.toLowerCase().replace(/\s+/g, '-')}</span>
+                          <span className="text-[10px] font-mono text-text-dim">{exp.company.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}</span>
                           <span className="text-[10px] font-mono text-accent bg-accent-dim px-2.5 py-0.5 rounded">{exp.period}</span>
                         </div>
 
