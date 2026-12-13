@@ -25,7 +25,7 @@ export const HERO = {
     college: 'Sathyabama Institute of Science and Technology',
     degree: 'B.E. Computer Science',
     grad: 'May 2027',
-    cgpa: '9.24 CGPA',
+    cgpa: '9.34 CGPA',
   },
   status: [
     'building agentic AI systems — Agent X, CashCompass',
