@@ -213,15 +213,22 @@ export function Hero() {
 }
 
 /* ══════════════ Live status terminal ══════════════ */
-type Line = { kind: 'cmd' | 'out' | 'accent'; text: string };
+type Badge = 'ok' | 'grant';
+type Line =
+  | { kind: 'cmd'; text: string }
+  | { kind: 'step'; tag: string; text: string; badge?: Badge }
+  | { kind: 'handoff'; text: string };
 
+// The intro runs like an Agent X task: plan → tool calls → policy check → handoff.
 const SCRIPT: Line[] = [
-  { kind: 'cmd', text: 'whoami' },
-  { kind: 'accent', text: 'saravanabhavan — backend & AI developer' },
-  { kind: 'cmd', text: 'cat current.md' },
-  ...HERO.status.map((t) => ({ kind: 'out' as const, text: `→ ${t}` })),
-  { kind: 'cmd', text: 'leetcode --stats' },
-  { kind: 'accent', text: HERO.leetcode },
+  { kind: 'cmd', text: 'agentx run "introduce saravana"' },
+  { kind: 'step', tag: 'plan', text: '5 steps' },
+  { kind: 'step', tag: 'tool', text: 'fetch_projects → 4 shipped', badge: 'ok' },
+  { kind: 'step', tag: 'tool', text: 'fetch_stack → FastAPI · Postgres', badge: 'ok' },
+  { kind: 'step', tag: 'tool', text: 'leetcode → 911 solved', badge: 'ok' },
+  { kind: 'step', tag: 'eval', text: 'consistency → 364/365 days', badge: 'ok' },
+  { kind: 'step', tag: 'policy', text: 'open_to_roles', badge: 'grant' },
+  { kind: 'handoff', text: 'awaiting your message' },
 ];
 
 function StatusTerminal({ startDelay, instant }: { startDelay: number; instant: boolean }) {
@@ -239,10 +246,10 @@ function StatusTerminal({ startDelay, instant }: { startDelay: number; instant: 
     if (!started || line >= SCRIPT.length) return;
     const cur = SCRIPT[line];
     if (cur.kind === 'cmd' && chars < cur.text.length) {
-      const t = setTimeout(() => setChars((c) => c + 1), chars === 0 ? 350 : 45);
+      const t = setTimeout(() => setChars((c) => c + 1), chars === 0 ? 350 : 40);
       return () => clearTimeout(t);
     }
-    const t = setTimeout(() => { setLine((l) => l + 1); setChars(0); }, cur.kind === 'cmd' ? 250 : 140);
+    const t = setTimeout(() => { setLine((l) => l + 1); setChars(0); }, cur.kind === 'cmd' ? 350 : 420);
     return () => clearTimeout(t);
   }, [started, line, chars]);
 
@@ -255,25 +262,55 @@ function StatusTerminal({ startDelay, instant }: { startDelay: number; instant: 
           <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
           <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
         </span>
-        <span className="flex-1 text-center text-[11px] font-mono text-text-dim -ml-12">~/status — zsh</span>
+        <span className="flex-1 text-center text-[11px] font-mono text-text-dim -ml-12">agent-x — run</span>
       </div>
       <div className="relative px-5 py-4 md:px-6 md:py-5 font-mono text-[12px] sm:text-[13px] leading-[1.85] h-[278px] sm:h-[286px]">
         {SCRIPT.slice(0, line).map((l, i) => <TermLine key={i} line={l} />)}
         {line < SCRIPT.length && started && SCRIPT[line].kind === 'cmd' && (
-          <div className="text-text"><span className="text-accent mr-2">❯</span>{SCRIPT[line].text.slice(0, chars)}<Caret /></div>
+          <div className="text-text"><span className="text-accent mr-2">$</span>{(SCRIPT[line] as { text: string }).text.slice(0, chars)}<Caret /></div>
         )}
-        {(line >= SCRIPT.length || !started) && (
-          <div className="text-text"><span className="text-accent mr-2">❯</span><Caret /></div>
+        {line < SCRIPT.length && started && SCRIPT[line].kind !== 'cmd' && (
+          <div className="text-text-dim"><Spinner /> running…</div>
+        )}
+        {!started && (
+          <div className="text-text"><span className="text-accent mr-2">$</span><Caret /></div>
         )}
       </div>
     </div>
   );
 }
 
+const BADGE: Record<Badge, string> = {
+  ok: 'text-green-400 bg-green-400/10 border-green-400/25',
+  grant: 'text-amber-300 bg-amber-300/10 border-amber-300/25',
+};
+
 function TermLine({ line }: { line: Line }) {
-  if (line.kind === 'cmd') return <div className="text-text"><span className="text-accent mr-2">❯</span>{line.text}</div>;
-  if (line.kind === 'accent') return <div className="pl-4 text-accent-bright">{line.text}</div>;
-  return <div className="pl-4 text-text-muted truncate">{line.text}</div>;
+  if (line.kind === 'cmd') return <div className="text-text"><span className="text-accent mr-2">$</span>{line.text}</div>;
+  if (line.kind === 'handoff') {
+    return (
+      <a
+        href="#contact"
+        onClick={(e) => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }); }}
+        className="group block mt-1 text-text"
+      >
+        <span className="text-accent-bright">→ handoff:</span> <span className="group-hover:text-accent-bright transition-colors">{line.text}</span><Caret />
+      </a>
+    );
+  }
+  return (
+    <div className="flex items-center gap-2 min-w-0">
+      <span className="text-text-dim shrink-0 w-[62px]">[{line.tag}]</span>
+      <span className="text-text-muted truncate">{line.text}</span>
+      {line.badge && (
+        <span className={`shrink-0 ml-auto text-[10px] leading-none px-1.5 py-[3px] rounded border ${BADGE[line.badge]}`}>{line.badge}</span>
+      )}
+    </div>
+  );
+}
+
+function Spinner() {
+  return <span className="inline-block w-3 h-3 mr-1.5 align-[-2px] rounded-full border-[1.5px] border-accent/30 border-t-accent animate-spin" />;
 }
 
 function Caret() {

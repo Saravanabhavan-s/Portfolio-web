@@ -33,7 +33,7 @@ export const HERO = {
     'exploring distributed systems & system design',
     'stack: Python, FastAPI, Node.js, PostgreSQL, Docker',
   ],
-  leetcode: '911 solved · contest 1599 · top 25%',
+  leetcode: '911 solved · top 25%',
 } as const;
 
 export const SITE = {
