@@ -1,25 +1,14 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll } from 'framer-motion';
 
+// Driven by a motion value, so scrolling never re-renders React.
 export function ScrollProgress() {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(docHeight > 0 ? scrollTop / docHeight : 0);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
+  const { scrollYProgress } = useScroll();
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 z-[9998] h-px origin-left"
-      style={{ scaleX: progress, background: '#C8A2F8' }}
+      className="fixed top-0 left-0 right-0 z-[9998] h-px origin-left will-change-transform"
+      style={{ scaleX: scrollYProgress, background: 'var(--color-accent)' }}
     />
   );
 }

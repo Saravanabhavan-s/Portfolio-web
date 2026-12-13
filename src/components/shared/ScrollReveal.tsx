@@ -22,19 +22,19 @@ const EXPO_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const variantMap: Record<RevealVariant, Variants> = {
   'fade-up': {
     hidden: { opacity: 0, y: 60, filter: 'blur(8px)' },
-    visible: { opacity: 1, y: 0, filter: 'blur(0px)' },
+    visible: { opacity: 1, y: 0, filter: 'blur(0px)', transitionEnd: { filter: 'none' } },
   },
   'fade-left': {
     hidden: { opacity: 0, x: -80, filter: 'blur(6px)' },
-    visible: { opacity: 1, x: 0, filter: 'blur(0px)' },
+    visible: { opacity: 1, x: 0, filter: 'blur(0px)', transitionEnd: { filter: 'none' } },
   },
   'fade-right': {
     hidden: { opacity: 0, x: 80, filter: 'blur(6px)' },
-    visible: { opacity: 1, x: 0, filter: 'blur(0px)' },
+    visible: { opacity: 1, x: 0, filter: 'blur(0px)', transitionEnd: { filter: 'none' } },
   },
   'scale-in': {
     hidden: { scale: 0.88, opacity: 0, filter: 'blur(12px)' },
-    visible: { scale: 1, opacity: 1, filter: 'blur(0px)' },
+    visible: { scale: 1, opacity: 1, filter: 'blur(0px)', transitionEnd: { filter: 'none' } },
   },
   'text-mask': {
     hidden: { y: '110%' },
@@ -42,7 +42,7 @@ const variantMap: Record<RevealVariant, Variants> = {
   },
   'line-by-line': {
     hidden: { opacity: 0, y: 40, filter: 'blur(6px)' },
-    visible: { opacity: 1, y: 0, filter: 'blur(0px)' },
+    visible: { opacity: 1, y: 0, filter: 'blur(0px)', transitionEnd: { filter: 'none' } },
   },
 };
 

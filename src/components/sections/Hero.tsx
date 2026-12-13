@@ -52,7 +52,7 @@ export function Hero() {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
       tl.fromTo('.hero-tag', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, delay: 0.25 })
         .fromTo('.hero-greeting', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, '-=0.35')
-        .fromTo('.hero-name', { opacity: 0, y: 28, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8 }, '-=0.3')
+        .fromTo('.hero-name', { opacity: 0, y: 28, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8, clearProps: 'filter' }, '-=0.3')
         .fromTo('.hero-typed', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, '-=0.45')
         .fromTo('.hero-desc', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, '-=0.4')
         .fromTo('.hero-btns', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, '-=0.35')
@@ -114,8 +114,8 @@ export function Hero() {
 
       {/* Background orbs */}
       <div ref={orbsRef} className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <div className="absolute top-1/4 left-[15%] w-64 h-64 md:w-80 md:h-80 rounded-full bg-accent/8 blur-[100px]" style={{ animation: 'float 6s ease-in-out infinite' }} />
-        <div className="absolute bottom-1/3 right-[15%] w-48 h-48 md:w-72 md:h-72 rounded-full bg-chart-2/8 blur-[80px]" style={{ animation: 'float 8s ease-in-out infinite', animationDelay: '1s' }} />
+        <div className="absolute top-1/4 left-[15%] w-64 h-64 md:w-80 md:h-80 rounded-full bg-accent/8 blur-[100px] will-change-transform [transform:translateZ(0)]" style={{ animation: 'float 6s ease-in-out infinite' }} />
+        <div className="absolute bottom-1/3 right-[15%] w-48 h-48 md:w-72 md:h-72 rounded-full bg-chart-2/8 blur-[80px] will-change-transform [transform:translateZ(0)]" style={{ animation: 'float 8s ease-in-out infinite', animationDelay: '1s' }} />
       </div>
 
       <div className="section-container relative z-10 w-full">

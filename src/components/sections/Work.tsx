@@ -93,7 +93,7 @@ export function Work() {
                       <motion.div
                         key={project.id}
                         initial={{ opacity: 0, y: 16, filter: 'blur(4px)' }}
-                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)', transitionEnd: { filter: 'none' } }}
                         transition={{ duration: 0.45, delay: 0.05 + i * 0.06, ease: EASE }}
                       >
                         <OtherCard project={project} />

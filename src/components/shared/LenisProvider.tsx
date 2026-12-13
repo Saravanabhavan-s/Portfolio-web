@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, createContext, useContext, type ReactNode } from 'react';
+import { useEffect, useState, createContext, useContext, type ReactNode } from 'react';
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -14,30 +14,31 @@ export function useLenis(): Lenis | null {
 }
 
 export function LenisProvider({ children }: { children: ReactNode }) {
-  const lenisRef = useRef<Lenis | null>(null);
+  const [lenis, setLenis] = useState<Lenis | null>(null);
 
   useEffect(() => {
-    const lenis = new Lenis({
-      lerp: 0.08,
+    // Respect reduced-motion: keep native scrolling.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const instance = new Lenis({
+      lerp: 0.1,
       smoothWheel: true,
+      wheelMultiplier: 1,
     });
-    lenisRef.current = lenis;
 
-    lenis.on('scroll', ScrollTrigger.update);
-
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
+    instance.on('scroll', ScrollTrigger.update);
+    const tick = (time: number) => instance.raf(time * 1000);
+    gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- expose the instance created on mount
+    setLenis(instance);
 
     return () => {
-      lenis.destroy();
+      gsap.ticker.remove(tick);
+      instance.destroy();
+      setLenis(null);
     };
   }, []);
 
-  return (
-    <LenisContext.Provider value={lenisRef.current}>
-      {children}
-    </LenisContext.Provider>
-  );
+  return <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>;
 }

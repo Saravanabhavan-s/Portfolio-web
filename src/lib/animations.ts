@@ -11,6 +11,7 @@ export const fadeUp: Variants = {
     opacity: 1,
     y: 0,
     filter: 'blur(0px)',
+    transitionEnd: { filter: 'none' },
     transition: { duration: 0.7, ease: EXPO_OUT },
   },
 };
@@ -21,6 +22,7 @@ export const fadeLeft: Variants = {
     opacity: 1,
     x: 0,
     filter: 'blur(0px)',
+    transitionEnd: { filter: 'none' },
     transition: { duration: 0.7, ease: EXPO_OUT },
   },
 };
@@ -31,6 +33,7 @@ export const fadeRight: Variants = {
     opacity: 1,
     x: 0,
     filter: 'blur(0px)',
+    transitionEnd: { filter: 'none' },
     transition: { duration: 0.7, ease: EXPO_OUT },
   },
 };
@@ -41,6 +44,7 @@ export const scaleIn: Variants = {
     scale: 1,
     opacity: 1,
     filter: 'blur(0px)',
+    transitionEnd: { filter: 'none' },
     transition: { duration: 0.7, ease: EXPO_OUT },
   },
 };
@@ -80,6 +84,7 @@ export const letterChild: Variants = {
     opacity: 1,
     y: 0,
     filter: 'blur(0px)',
+    transitionEnd: { filter: 'none' },
     transition: { duration: 0.5, ease: EXPO_OUT },
   },
 };

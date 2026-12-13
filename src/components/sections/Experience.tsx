@@ -44,8 +44,7 @@ export function Experience() {
                   <ScrollReveal key={exp.role} variant="fade-up" delay={i * 0.06}>
                     <div className="relative pl-10 md:pl-16">
                       <div
-                        className="absolute left-3 md:left-6 top-1.5 w-2.5 h-2.5 rounded-full bg-accent -translate-x-1/2 z-10"
-                        style={exp.current ? { animation: 'pulse-glow 3s infinite' } : {}}
+                        className={`absolute left-3 md:left-6 top-1.5 w-2.5 h-2.5 rounded-full bg-accent -translate-x-1/2 z-10 ${exp.current ? 'pulse-ring' : ''}`}
                       />
 
                       <div className="rounded-xl border border-border bg-panel overflow-hidden hover:border-border-hover transition-all duration-300">
