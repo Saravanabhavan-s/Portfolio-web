@@ -46,21 +46,23 @@ export const SITE = {
 } as const;
 
 export const ABOUT = {
+  tagline: 'Backend-first engineer building agentic AI that is safe to ship.',
   bio: [
-    "I am a backend-focused developer passionate about building scalable systems, GenAI applications, and cloud-based products. I enjoy working with APIs, authentication systems, backend architecture, and deployment pipelines.",
-    "I have experience developing FastAPI and Node.js applications, integrating frontend and backend systems, and deploying projects using Docker, AWS EC2, Nginx, and Vercel.",
-    "I am also interested in AI and GenAI technologies, including LangChain, RAG pipelines, LLM-based applications, vector databases, transcription systems, and analytics dashboards. Currently, I am exploring distributed systems, backend optimization, and advanced AI workflows.",
+    'I build backend systems that stay stable in production and stay easy to maintain: REST APIs, data models, auth, and deployment with Docker and AWS.',
+    "Right now I'm deep into agentic AI: Agent X, an autonomous coding agent that observes, reasons, acts and verifies its own changes, and CashCompass, a multi-agent finance planner built on an append-only ledger and a PII vault.",
+    'Before that I shipped APIs as a junior backend developer at Engin, a startup, and built EchoScore, a RAG-based platform that audits support calls for quality and compliance.',
   ],
   terminal: {
     fileName: 'saravanabhavan.json',
     content: {
-      name: 'Saravanabhavan S',
-      role: 'Backend & AI Developer',
-      location: 'India 🇮🇳',
-      languages: ['Python', 'JavaScript', 'C++'],
-      interests: ['GenAI', 'System Design', 'Backend Architecture'],
-      education: 'Sathyabama Institute of Science and Technology',
-      fun_fact: "I debug with print statements and I'm not sorry 🤷",
+      role: 'Backend + Agentic AI Developer',
+      education: 'B.E. CSE, Sathyabama (2027)',
+      cgpa: 9.34,
+      stack: ['Python', 'FastAPI', 'Node.js', 'PostgreSQL'],
+      ai: ['Multi-agent systems', 'RAG', 'LangGraph'],
+      building: ['Agent X', 'CashCompass'],
+      leetcode: '911 solved',
+      location: 'Chennai, India',
     },
   },
 } as const;

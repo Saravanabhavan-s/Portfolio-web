@@ -4,14 +4,7 @@ import { ABOUT } from '@/lib/constants';
 import { ScrollReveal, TextMaskReveal } from '@/components/shared/ScrollReveal';
 
 export function About() {
-  const profilePreview = {
-    role: 'Backend + AI Developer',
-    stack: 'FastAPI, Node.js, MongoDB',
-    ai: 'RAG and LLM evaluation',
-    building: 'Production APIs and AI workflows',
-    location: 'India',
-    style: 'Practical and execution-focused',
-  };
+  const profilePreview: Record<string, string | number | readonly string[]> = ABOUT.terminal.content;
 
   const previewEntries = Object.entries(profilePreview);
 
@@ -28,29 +21,17 @@ export function About() {
 
         <ScrollReveal variant="fade-up" className="mb-9 md:mb-11">
           <p className="text-text-muted max-w-xl leading-8 font-mono text-sm">
-            <span className="text-accent">❯</span> Quietly building useful software with a backend-first mindset.
+            <span className="text-accent">❯</span> {ABOUT.tagline}
           </p>
         </ScrollReveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_460px] gap-8 lg:gap-12 items-start">
           <div className="border-t border-border pt-6 md:pt-7">
-            <ScrollReveal variant="fade-up">
-              <p className="text-[15px] md:text-base text-text-muted leading-8 max-w-2xl">
-                I build backend systems that are stable in production, easy to maintain, and useful for real users.
-              </p>
-            </ScrollReveal>
-
-            <ScrollReveal variant="fade-up" delay={0.08}>
-              <p className="text-[15px] md:text-base text-text-muted leading-8 max-w-2xl mt-4 md:mt-5">
-                My recent work focuses on APIs, auth flows, data handling, and GenAI features like RAG and evaluation.
-              </p>
-            </ScrollReveal>
-
-            <ScrollReveal variant="fade-up" delay={0.16}>
-              <p className="text-[15px] md:text-base text-text-muted leading-8 max-w-2xl mt-4 md:mt-5">
-                I enjoy turning complex requirements into clear architecture and shipping end-to-end features quickly.
-              </p>
-            </ScrollReveal>
+            {ABOUT.bio.map((para, i) => (
+              <ScrollReveal key={i} variant="fade-up" delay={i * 0.08}>
+                <p className={`text-[15px] md:text-base text-text-muted leading-8 max-w-2xl ${i > 0 ? 'mt-4 md:mt-5' : ''}`}>{para}</p>
+              </ScrollReveal>
+            ))}
 
             <ScrollReveal variant="fade-up" delay={0.24}>
               <p className="text-[12px] font-mono text-text-dim mt-6 md:mt-7">
@@ -67,7 +48,7 @@ export function About() {
               </div>
 
               <div className="px-4 py-4">
-                <pre className="text-[11px] leading-6 font-mono text-text-muted whitespace-pre">
+                <pre className="text-[11px] leading-6 font-mono text-text-muted whitespace-pre-wrap break-words sm:whitespace-pre">
                   <code>
                     <span className="text-text-dim">{'{'}</span>
                     {'\n'}
@@ -87,6 +68,8 @@ export function About() {
                             ))}
                             <span className="text-text-dim">]</span>
                           </>
+                        ) : typeof value === 'number' ? (
+                          <span className="text-accent-bright">{value}</span>
                         ) : (
                           <span className="text-green">&quot;{value}&quot;</span>
                         )}
