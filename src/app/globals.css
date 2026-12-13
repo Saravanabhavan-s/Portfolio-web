@@ -28,8 +28,12 @@
 }
 
 /* ── BASE ────────────────────────────────────── */
-*, *::before, *::after {
-  margin: 0; padding: 0; box-sizing: border-box;
+/* Inside @layer base so Tailwind's p-* / m-* utilities can override it
+   (an unlayered reset beats every layered utility). */
+@layer base {
+  *, *::before, *::after {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
 }
 
 html {
