@@ -106,7 +106,6 @@ export function ActivityHeatmap({ githubUser, leetcodeUser, className = '' }: { 
     const lcStreak = lc?.streak ?? 0;
     return {
       activeDays,
-      consistency: Math.round((activeDays / Math.max(1, vals.length)) * 100),
       streak: active === 'leetcode' ? Math.max(lcStreak, currentStreak(series)) : currentStreak(series),
       total: vals.reduce((a, b) => a + b, 0),
     };
@@ -186,12 +185,11 @@ export function ActivityHeatmap({ githubUser, leetcodeUser, className = '' }: { 
         </div>
 
         {/* Consistency stats */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2 lg:gap-2.5 flex-1 min-w-0 lg:max-w-[340px]">
+        <div className="grid grid-cols-3 gap-2 lg:gap-2.5 flex-1 min-w-0 lg:max-w-[360px]">
           <AnimatePresence mode="popLayout">
             {[
               { k: 'streak', label: 'day streak', value: stats.streak },
               { k: 'active', label: 'active days', value: stats.activeDays },
-              { k: 'consistency', label: 'consistency', value: `${stats.consistency}%` },
               { k: 'total', label: active === 'github' ? 'contributions' : active === 'leetcode' ? 'submissions' : 'total activity', value: stats.total.toLocaleString('en-IN') },
             ].map((s) => (
               <motion.div

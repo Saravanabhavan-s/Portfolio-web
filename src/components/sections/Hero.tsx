@@ -222,11 +222,10 @@ type Line =
 // The intro runs like an Agent X task: plan → tool calls → policy check → handoff.
 const SCRIPT: Line[] = [
   { kind: 'cmd', text: 'agentx run "introduce saravana"' },
-  { kind: 'step', tag: 'plan', text: '5 steps' },
+  { kind: 'step', tag: 'plan', text: '4 steps' },
   { kind: 'step', tag: 'tool', text: 'fetch_projects → 4 shipped', badge: 'ok' },
   { kind: 'step', tag: 'tool', text: 'fetch_stack → FastAPI · Postgres', badge: 'ok' },
   { kind: 'step', tag: 'tool', text: 'leetcode → 911 solved', badge: 'ok' },
-  { kind: 'step', tag: 'eval', text: 'consistency → 364/365 days', badge: 'ok' },
   { kind: 'step', tag: 'policy', text: 'open_to_roles', badge: 'grant' },
   { kind: 'handoff', text: 'awaiting your message' },
 ];
